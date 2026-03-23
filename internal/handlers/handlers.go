@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"fmt"
 	"html/template"
 	"io"
 	"net/http"
@@ -51,9 +50,9 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	timestamp := time.Now().UnixNano()
+	timestamp := time.Now().UTC().Format("2006-01-02T15-04-05Z")
 	ext := filepath.Ext(handler.Filename)
-	fileName := fmt.Sprintf("%d%s", timestamp, ext)
+	fileName := timestamp + ext
 
 	outputFile, err := os.Create(fileName)
 	if err != nil {
